@@ -11,6 +11,8 @@ Meta glasses via the Wearables Device Access Toolkit (0.8.0):
 
 Earcon clips: `src/main/res/raw/seeeye_go.wav` (ascending chime) and
 `seeeye_no_go.wav` (low double buzz). Copy them into your app's `res/raw/`.
+If the WAVs are missing from your checkout, regenerate them with
+`python3 seeeye/tools/generate_earcons.py`.
 
 ## 1. Gradle
 
