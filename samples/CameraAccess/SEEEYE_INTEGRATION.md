@@ -3,16 +3,24 @@
 Three drop-in components for an app already streaming live video from Ray-Ban
 Meta glasses via the Wearables Device Access Toolkit (0.8.0):
 
+All paths are relative to the app module, `samples/CameraAccess/app/`:
+
 | Component | File | Job |
 |---|---|---|
 | Frame grabber | `src/main/java/com/seeeye/glasses/vision/FrameGrabber.kt` | Hold the latest `VideoFrame`, convert to JPEG on demand |
 | Claude identifier | `src/main/java/com/seeeye/glasses/vision/ClaudeIdentifier.kt` | JPEG → Claude vision → `GO` / `NO_GO` + item + reason |
 | Audio responder | `src/main/java/com/seeeye/glasses/audio/AudioResponder.kt` | Instant earcon + spoken reason through the glasses speakers (standard Bluetooth audio — no SDK audio API needed or available) |
 
+The directory path must match each file's declared package
+(`com.seeeye.glasses.vision` / `com.seeeye.glasses.audio`) — keeping the
+SeeEye package separate from the sample's own
+`com.meta.wearable.dat.externalsampleapps.cameraaccess` package means no
+package/import edits to the sample are needed.
+
 Earcon clips: `src/main/res/raw/seeeye_go.wav` (ascending chime) and
-`seeeye_no_go.wav` (low double buzz). Copy them into your app's `res/raw/`.
+`seeeye_no_go.wav` (low double buzz).
 If the WAVs are missing from your checkout, regenerate them with
-`python3 seeeye/tools/generate_earcons.py`.
+`python3 tools/generate_earcons.py` (run from `samples/CameraAccess/app/`).
 
 ## 1. Gradle
 
